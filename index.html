@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas & Happy Holidays</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Great Vibes, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --pine-deep: #071918;
+      --pine-mid: #0f2e2b;
+      --ivory: #fdf8ef;
+      --ivory-warm: #f7eedc;
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --gold-dark: #9c7a1c;
+      --cranberry: #9e2a2b;
+      --cranberry-light: #c83e40;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 20%, #123c38 0%, #0b2220 45%, #061317 100%);
+      color: #fdf8ef;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Gold shimmer text animation */
+    .gold-shimmer {
+      background: linear-gradient(
+        110deg,
+        #9c7a1c 0%,
+        #d4af37 25%,
+        #fff1b8 50%,
+        #d4af37 75%,
+        #9c7a1c 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 220% center; }
+      100% { background-position: -220% center; }
+    }
+
+    /* Envelope container and 3D transition */
+    .envelope-stage {
+      perspective: 1200px;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-stage.hidden-stage {
+      opacity: 0;
+      transform: scale(0.88) translateY(-30px);
+      pointer-events: none;
+    }
+
+    .envelope-body {
+      position: relative;
+      width: min(92vw, 370px);
+      height: 248px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #163e3a 0%, #0d2826 100%);
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(243, 210, 122, 0.25),
+        0 0 0 1px rgba(212, 175, 55, 0.35);
+      overflow: visible;
+    }
+
+    /* Envelope geometric flaps */
+    .envelope-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #1c4c47 0%, #10322f 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.35));
+    }
+
+    .envelope-stage.opening .envelope-flap-top {
+      transform: rotateX(175deg);
+    }
+
+    .envelope-flap-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #133633 0%, #0c2523 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      border-radius: 18px;
+      z-index: 2;
+    }
+
+    .envelope-flap-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #153a36 0%, #0b2220 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      border-radius: 18px;
+      z-index: 2;
+    }
+
+    .envelope-flap-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #18433f 0%, #102f2c 65%);
+      clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+      border-radius: 18px;
+      z-index: 3;
+      box-shadow: inset 0 -1px 0 rgba(243, 210, 122, 0.2);
+    }
+
+    /* Gold Wax Seal */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 90px;
+      height: 90px;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #ffe89e 0%, #d4af37 42%, #8e6c13 90%);
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.5),
+        0 0 28px rgba(243, 210, 122, 0.45),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(92, 66, 7, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.35s ease;
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    .wax-seal::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(94, 67, 8, 0.45);
+    }
+
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .wax-seal:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .envelope-stage.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(1.35);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 10px 26px rgba(0, 0, 0, 0.5),
+          0 0 22px rgba(243, 210, 122, 0.38),
+          inset 0 2px 5px rgba(255, 255, 255, 0.65),
+          inset 0 -4px 8px rgba(92, 66, 7, 0.65);
+      }
+      50% {
+        box-shadow:
+          0 12px 30px rgba(0, 0, 0, 0.55),
+          0 0 42px rgba(243, 210, 122, 0.72),
+          inset 0 2px 6px rgba(255, 255, 255, 0.78),
+          inset 0 -4px 8px rgba(92, 66, 7, 0.65);
+      }
+    }
+
+    /* Main Greeting Card Reveal */
+    .greeting-card {
+      background: linear-gradient(165deg, #fffdf8 0%, #fdf5e6 55%, #f5e9d0 100%);
+      color: #16302d;
+      border-radius: 26px;
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(212, 175, 55, 0.45),
+        inset 0 0 0 6px rgba(255, 253, 248, 0.9),
+        inset 0 0 0 7px rgba(212, 175, 55, 0.35);
+      transform-origin: center bottom;
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .greeting-card.card-hidden {
+      opacity: 0;
+      transform: translateY(48px) scale(0.9);
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+    }
+
+    .greeting-card.card-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      position: relative;
+    }
+
+    /* Tree twinkle animations */
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    .tree-light {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: twinkle 1.9s ease-in-out infinite;
+    }
+
+    .ornament {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+    }
+
+    .ornament:hover {
+      transform: scale(1.18);
+      filter: brightness(1.18);
+    }
+
+    .ornament.pop {
+      animation: ornamentPop 0.42s ease;
+    }
+
+    @keyframes ornamentPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.42) rotate(-8deg); }
+      70% { transform: scale(0.92) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .star-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: starBeat 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px rgba(243, 210, 122, 0.85));
+    }
+
+    @keyframes starBeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.12); opacity: 0.9; }
+    }
+
+    /* Customize Drawer */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .drawer-panel.closed {
+      transform: translateY(105%);
+    }
+
+    /* Toast */
+    .toast {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen px-4 py-6 sm:py-10 select-none">
+
+  <!-- Full-screen Interactive Snow & Sparkle Canvas -->
+  <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls (Music + Flurry hint) -->
+  <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
+    <button id="musicBtn" type="button" aria-label="Toggle Holiday Music Box"
+      class="flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide bg-[#0d2826]/85 backdrop-blur-md border border-[#d4af37]/50 text-[#f3d27a] shadow-lg hover:bg-[#143d39] active:scale-95 transition">
+      <svg id="musicIconOff" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+        <line x1="2" y1="2" x2="22" y2="22" stroke="#f3d27a"></line>
+      </svg>
+      <svg id="musicIconOn" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+      <span id="musicLabel">Play Music</span>
+    </button>
+  </div>
+
+  <!-- Subtle top-left tap hint -->
+  <div class="fixed top-4 left-4 z-20 pointer-events-none hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0d2826]/65 border border-[#f3d27a]/20 text-[11px] text-[#f3d27a]/80 backdrop-blur-sm">
+    <span>✨</span>
+    <span>Tap anywhere for snow</span>
+  </div>
+
+  <!-- MAIN CONTENT STAGE -->
+  <main class="relative z-10 w-full max-w-md flex flex-col items-center justify-center my-auto pt-10 pb-8">
+
+    <!-- 1. OPENING ENVELOPE EXPERIENCE -->
+    <section id="envelopeStage" class="envelope-stage flex flex-col items-center text-center">
+      <p class="font-script text-3xl sm:text-4xl text-[#f3d27a] mb-1 drop-shadow-md">Special Holiday Delivery</p>
+      <p id="envelopeRecipient" class="text-sm font-medium tracking-widest uppercase text-[#fdf8ef]/80 mb-7">
+        For Someone Special
+      </p>
+
+      <div class="envelope-body" role="button" tabindex="0" aria-label="Open holiday card">
+        <div class="envelope-flap-left"></div>
+        <div class="envelope-flap-right"></div>
+        <div class="envelope-flap-bottom"></div>
+        <div class="envelope-flap-top"></div>
+
+        <!-- Gold Wax Seal Button -->
+        <button id="openSealBtn" type="button" class="wax-seal" aria-label="Tap to open card">
+          <svg class="w-6 h-6 text-[#4a3405] mb-0.5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.39 6.53L21 9.24l-5 4.21L17.45 20 12 16.4 6.55 20 8 13.45l-5-4.21 6.61-.71L12 2z"/>
+          </svg>
+          <span class="text-[9px] font-bold uppercase tracking-[0.16em] text-[#4a3405] leading-tight">Tap to<br/>Open</span>
+        </button>
+      </div>
+
+      <p class="mt-6 text-xs text-[#fdf8ef]/65 tracking-wide flex items-center gap-1.5">
+        <span>Tap the golden wax seal to unwrap your wish</span>
+      </p>
+    </section>
+
+    <!-- 2. INSIDE THE INTERACTIVE GREETING CARD -->
+    <article id="greetingCard" class="greeting-card card-hidden w-full p-6 sm:p-8 text-center">
+      <!-- Subtle corner holly/gold dots -->
+      <div class="flex items-center justify-center gap-2 mb-2">
+        <span class="h-px w-8 bg-[#d4af37]/60"></span>
+        <span class="text-[#9e2a2b] text-sm">✦</span>
+        <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-[#9c7a1c]">Season's Greetings</span>
+        <span class="text-[#9e2a2b] text-sm">✦</span>
+        <span class="h-px w-8 bg-[#d4af37]/60"></span>
+      </div>
+
+      <!-- Festive Animated Header -->
+      <h1 class="font-script text-[2.65rem] sm:text-5xl leading-[1.08] gold-shimmer drop-shadow-sm mt-1">
+        Merry Christmas
+      </h1>
+      <p class="font-serif-display italic text-lg sm:text-xl text-[#1e423e] -mt-1">
+        &amp; Happy Holidays
+      </p>
+
+      <!-- Recipient Line -->
+      <div class="mt-3 mb-2">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-[#163e3a]/8 border border-[#d4af37]/35 text-xs font-semibold tracking-wide text-[#163e3a]">
+          Dear <span id="cardToText" class="text-[#9e2a2b] font-bold">Friend</span>,
+        </span>
+      </div>
+
+      <!-- Interactive SVG Christmas Tree -->
+      <div class="relative flex flex-col items-center my-2">
+        <svg id="christmasTree" viewBox="0 0 260 250" class="w-56 sm:w-60 h-auto overflow-visible" aria-label="Interactive Christmas tree with clickable ornaments">
+          <!-- Soft halo behind tree -->
+          <defs>
+            <radialGradient id="treeHalo" cx="50%" cy="48%" r="45%">
+              <stop offset="0%" stop-color="#f3d27a" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#f3d27a" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="pineLayer1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1f5c52" />
+              <stop offset="100%" stop-color="#0f3630" />
+            </linearGradient>
+            <linearGradient id="pineLayer2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#194e45" />
+              <stop offset="100%" stop-color="#0d2e29" />
+            </linearGradient>
+            <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff3be" />
+              <stop offset="50%" stop-color="#d4af37" />
+              <stop offset="100%" stop-color="#a37b15" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="130" cy="128" r="96" fill="url(#treeHalo)" />
+
+          <!-- Trunk -->
+          <rect x="116" y="206" width="28" height="28" rx="4" fill="#5c3a21" />
+          <!-- Ground snow mound -->
+          <ellipse cx="130" cy="234" rx="74" ry="8" fill="#e9dec7" opacity="0.85" />
+
+          <!-- Tree Tiers -->
+          <path d="M130 100 L44 206 Q130 220 216 206 Z" fill="url(#pineLayer2)" />
+          <path d="M130 66 L58 160 Q130 172 202 160 Z" fill="url(#pineLayer1)" />
+          <path d="M130 34 L76 112 Q130 124 184 112 Z" fill="#23665b" />
+
+          <!-- Garland Curves -->
+          <path d="M89 96 Q130 112 171 96" fill="none" stroke="#d4af37" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.7" />
+          <path d="M72 142 Q130 162 188 142" fill="none" stroke="#d4af37" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.7" />
+          <path d="M56 188 Q130 210 204 188" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="4 3" opacity="0.7" />
+
+          <!-- Twinkling String Lights (updated by Light Mode JS) -->
+          <g id="treeLights">
+            <circle class="tree-light" cx="110" cy="78" r="4" fill="#f3d27a" style="animation-delay: 0.1s" />
+            <circle class="tree-light" cx="148" cy="84" r="4" fill="#ffe9a6" style="animation-delay: 0.6s" />
+            <circle class="tree-light" cx="96" cy="102" r="4" fill="#ffe9a6" style="animation-delay: 1.1s" />
+            <circle class="tree-light" cx="128" cy="108" r="4.2" fill="#f3d27a" style="animation-delay: 0.3s" />
+            <circle class="tree-light" cx="164" cy="100" r="4" fill="#ffe9a6" style="animation-delay: 0.9s" />
+
+            <circle class="tree-light" cx="84" cy="148" r="4.2" fill="#f3d27a" style="animation-delay: 0.4s" />
+            <circle class="tree-light" cx="112" cy="154" r="4.2" fill="#ffe9a6" style="animation-delay: 1.2s" />
+            <circle class="tree-light" cx="146" cy="153" r="4.2" fill="#f3d27a" style="animation-delay: 0.7s" />
+            <circle class="tree-light" cx="176" cy="146" r="4.2" fill="#ffe9a6" style="animation-delay: 0.2s" />
+
+            <circle class="tree-light" cx="68" cy="194" r="4.4" fill="#ffe9a6" style="animation-delay: 0.8s" />
+            <circle class="tree-light" cx="100" cy="200" r="4.4" fill="#f3d27a" style="animation-delay: 0.1s" />
+            <circle class="tree-light" cx="132" cy="203" r="4.5" fill="#ffe9a6" style="animation-delay: 1.0s" />
+            <circle class="tree-light" cx="164" cy="199" r="4.4" fill="#f3d27a" style="animation-delay: 0.5s" />
+            <circle class="tree-light" cx="192" cy="192" r="4.4" fill="#ffe9a6" style="animation-delay: 1.3s" />
+          </g>
+
+          <!-- Clickable Ornaments -->
+          <g id="ornaments">
+            <circle class="ornament" cx="118" cy="92" r="7.5" fill="#c83e40" stroke="#f3d27a" stroke-width="1.2" data-note="523.25" />
+            <circle class="ornament" cx="152" cy="128" r="8" fill="#d4af37" stroke="#fff3be" stroke-width="1.2" data-note="587.33" />
+            <circle class="ornament" cx="104" cy="134" r="8" fill="#f3d27a" stroke="#9e2a2b" stroke-width="1" data-note="659.25" />
+            <circle class="ornament" cx="130" cy="176" r="9" fill="#9e2a2b" stroke="#f3d27a" stroke-width="1.4" data-note="698.46" />
+            <circle class="ornament" cx="84" cy="174" r="7.8" fill="#d4af37" stroke="#fff3be" stroke-width="1.2" data-note="783.99" />
+            <circle class="ornament" cx="174" cy="172" r="8.2" fill="#c83e40" stroke="#f3d27a" stroke-width="1.2" data-note="880.00" />
+          </g>
+
+          <!-- Small Gifts under tree -->
+          <g>
+            <rect x="78" y="216" width="22" height="18" rx="2.5" fill="#9e2a2b" />
+            <rect x="87.5" y="216" width="3" height="18" fill="#f3d27a" />
+            <rect x="78" y="223.5" width="22" height="3" fill="#f3d27a" />
+
+            <rect x="160" y="218" width="20" height="16" rx="2.5" fill="#d4af37" />
+            <rect x="168.5" y="218" width="3" height="16" fill="#9e2a2b" />
+            <rect x="160" y="224.5" width="20" height="3" fill="#9e2a2b" />
+          </g>
+
+          <!-- Topper Star -->
+          <path class="star-glow" d="M130 12 L135 24 L148 25 L138 33 L141 46 L130 39 L119 46 L122 33 L112 25 L125 24 Z" fill="url(#goldStar)" />
+        </svg>
+
+        <!-- Light Mode Switcher & Ornament Hint -->
+        <div class="flex items-center gap-2 mt-1">
+          <button id="lightModeBtn" type="button"
+            class="px-3.5 py-1.5 rounded-full text-[11px] font-semibold bg-[#133834] text-[#f3d27a] border border-[#d4af37]/40 shadow-sm hover:bg-[#1a4a45] active:scale-95 transition flex items-center gap-1.5">
+            <span id="lightModeDot" class="w-2 h-2 rounded-full bg-[#f3d27a]"></span>
+            <span>Lights: <strong id="lightModeName">Warm Gold</strong></span>
+          </button>
+          <span class="text-[11px] text-[#16302d]/60">Tap ornaments ✨</span>
+        </div>
+      </div>
+
+      <!-- Heartfelt Holiday Message -->
+      <p id="cardMessageText" class="mt-4 text-sm sm:text-[15px] leading-relaxed text-[#223d3a] font-medium px-1 whitespace-pre-line">
+        Wishing you a season filled with joy, warm moments with loved ones, peaceful nights, and a bright, wonderful new year ahead!
+      </p>
+
+      <!-- Signature -->
+      <div class="mt-4 pt-3 border-t border-[#d4af37]/30 flex flex-col items-center">
+        <span class="text-[11px] uppercase tracking-[0.2em] text-[#9c7a1c] font-semibold">With warmth &amp; cheer</span>
+        <p id="cardFromText" class="font-script text-3xl text-[#9e2a2b] leading-tight mt-0.5">
+          Your Friend
+        </p>
+      </div>
+
+      <!-- Action Buttons for WhatsApp Sharing -->
+      <div class="mt-5 flex flex-col gap-2.5">
+        <button id="whatsappBtn" type="button"
+          class="w-full py-3 px-4 rounded-xl font-semibold text-sm text-white bg-gradient-to-r from-[#1ea952] to-[#128c45] shadow-md shadow-[#128c45]/25 hover:brightness-105 active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <svg class="w-4.5 h-4.5 fill-current" width="18" height="18" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.88-9.9 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Share on WhatsApp</span>
+        </button>
+
+        <div class="grid grid-cols-3 gap-2">
+          <button id="copyLinkBtn" type="button"
+            class="py-2.5 px-2 rounded-xl text-xs font-semibold bg-[#133834]/8 text-[#133834] border border-[#133834]/15 hover:bg-[#133834]/14 active:scale-95 transition">
+            Copy Link
+          </button>
+          <button id="customizeBtn" type="button"
+            class="py-2.5 px-2 rounded-xl text-xs font-semibold bg-[#d4af37]/18 text-[#6e520c] border border-[#d4af37]/45 hover:bg-[#d4af37]/28 active:scale-95 transition">
+            Customize
+          </button>
+          <button id="replayBtn" type="button"
+            class="py-2.5 px-2 rounded-xl text-xs font-semibold bg-[#9e2a2b]/10 text-[#9e2a2b] border border-[#9e2a2b]/20 hover:bg-[#9e2a2b]/18 active:scale-95 transition">
+            Replay
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- 3. PERSONALIZE / CUSTOMIZE BOTTOM DRAWER -->
+  <div id="drawerOverlay" class="fixed inset-0 z-40 hidden">
+    <div id="drawerBackdrop" class="drawer-backdrop absolute inset-0 bg-black/60 backdrop-blur-[2px] opacity-0"></div>
+    <div id="drawerPanel" class="drawer-panel closed absolute bottom-0 left-0 right-0 max-w-md mx-auto bg-[#fdf8ef] text-[#16302d] rounded-t-3xl p-6 shadow-2xl border-t border-[#d4af37]/40">
+      <div class="w-10 h-1 bg-[#16302d]/20 rounded-full mx-auto mb-4"></div>
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif-display font-bold text-xl text-[#133834]">Customize Your Card</h2>
+        <button id="closeDrawerBtn" type="button" class="w-8 h-8 rounded-full bg-[#133834]/10 text-[#133834] flex items-center justify-center font-bold hover:bg-[#133834]/20">
+          ×
+        </button>
+      </div>
+
+      <form id="customForm" class="space-y-3.5">
+        <div>
+          <label for="inputTo" class="block text-xs font-bold uppercase tracking-wider text-[#9c7a1c] mb-1">To</label>
+          <input id="inputTo" type="text" maxlength="40" placeholder="e.g., Sarah & Family"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d4af37]/40 text-sm text-[#16302d] focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+        </div>
+
+        <div>
+          <label for="inputMessage" class="block text-xs font-bold uppercase tracking-wider text-[#9c7a1c] mb-1">Holiday Message</label>
+          <textarea id="inputMessage" rows="3" maxlength="220" placeholder="Write your heartfelt wish..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d4af37]/40 text-sm text-[#16302d] focus:outline-none focus:ring-2 focus:ring-[#d4af37] resize-none"></textarea>
+        </div>
+
+        <div>
+          <label for="inputFrom" class="block text-xs font-bold uppercase tracking-wider text-[#9c7a1c] mb-1">From</label>
+          <input id="inputFrom" type="text" maxlength="40" placeholder="Your name"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#d4af37]/40 text-sm text-[#16302d] focus:outline-none focus:ring-2 focus:ring-[#d4af37]" />
+        </div>
+
+        <button type="submit"
+          class="w-full mt-2 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-[#163e3a] to-[#0e2a27] text-[#f3d27a] border border-[#d4af37]/40 shadow-md hover:brightness-110 active:scale-[0.98] transition">
+          Save &amp; Update Card
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#0d2826]/95 text-[#f3d27a] border border-[#d4af37]/50 text-xs font-semibold shadow-xl opacity-0 translate-y-4 pointer-events-none">
+    Link copied! Ready to send on WhatsApp ✨
+  </div>
+
+  <script>
+    /**********************************************************************
+     * 1. STATE & URL QUERY PARAMETER PERSONALIZATION
+     **********************************************************************/
+    const DEFAULT_TO = "Friend";
+    const DEFAULT_FROM = "Your Friend";
+    const DEFAULT_MSG = "Wishing you a season filled with joy, warm moments with loved ones, peaceful nights, and a bright, wonderful new year ahead!";
+
+    const state = {
+      to: DEFAULT_TO,
+      from: DEFAULT_FROM,
+      msg: DEFAULT_MSG,
+      lightModeIndex: 0
+    };
+
+    const lightModes = [
+      { name: "Warm Gold", dot: "#f3d27a", colors: ["#f3d27a", "#ffe9a6", "#ffcf5c"] },
+      { name: "Candy Cane", dot: "#e04f52", colors: ["#e04f52", "#ffffff", "#ff6b6b"] },
+      { name: "Winter Glow", dot: "#8be9fd", colors: ["#8be9fd", "#d6f5ff", "#a5b4fc"] }
+    ];
+
+    function loadParams() {
+      const params = new URLSearchParams(window.location.search);
+      const qTo = params.get("to");
+      const qFrom = params.get("from");
+      const qMsg = params.get("msg");
+      if (qTo && qTo.trim()) state.to = qTo.trim();
+      if (qFrom && qFrom.trim()) state.from = qFrom.trim();
+      if (qMsg && qMsg.trim()) state.msg = qMsg.trim();
+      applyCardText();
+    }
+
+    function applyCardText() {
+      document.getElementById("cardToText").textContent = state.to;
+      document.getElementById("cardFromText").textContent = state.from;
+      document.getElementById("cardMessageText").textContent = state.msg;
+      document.getElementById("envelopeRecipient").textContent =
+        state.to !== DEFAULT_TO ? `For ${state.to}` : "For Someone Special";
+    }
+
+    function buildShareUrl() {
+      const url = new URL(window.location.href.split("?")[0]);
+      if (state.to && state.to !== DEFAULT_TO) url.searchParams.set("to", state.to);
+      if (state.from && state.from !== DEFAULT_FROM) url.searchParams.set("from", state.from);
+      if (state.msg && state.msg !== DEFAULT_MSG) url.searchParams.set("msg", state.msg);
+      return url.toString();
+    }
+
+    /**********************************************************************
+     * 2. INTERACTIVE SNOW & GOLDEN SPARKLE CANVAS
+     **********************************************************************/
+    const canvas = document.getElementById("snowCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0, height = 0;
+    let snowflakes = [];
+    let sparkles = [];
+    let stars = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      stars = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.72,
+        r: Math.random() * 1.4 + 0.4,
+        phase: Math.random() * Math.PI * 2,
+        speed: Math.random() * 0.02 + 0.008
+      }));
+    }
+
+    function initSnow() {
+      const count = Math.min(85, Math.floor(window.innerWidth / 6));
+      snowflakes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.6 + 1,
+        vy: Math.random() * 0.9 + 0.35,
+        vx: Math.random() * 0.45 - 0.22,
+        alpha: Math.random() * 0.55 + 0.35,
+        wobble: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function spawnSparkleBurst(x, y, count = 28, palette = ["#fff4bf", "#f3d27a", "#d4af37", "#ffffff"]) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = Math.random() * 4.2 + 1.4;
+        sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          r: Math.random() * 3.2 + 1.4,
+          life: 1,
+          decay: Math.random() * 0.02 + 0.015,
+          color: palette[Math.floor(Math.random() * palette.length)]
+        });
+      }
+    }
+
+    function spawnSnowFlurry(x, y) {
+      for (let i = 0; i < 12; i++) {
+        snowflakes.push({
+          x: x + (Math.random() - 0.5) * 32,
+          y: y + (Math.random() - 0.5) * 32,
+          r: Math.random() * 3 + 1.4,
+          vy: Math.random() * 1.4 + 0.6,
+          vx: (Math.random() - 0.5) * 2.2,
+          alpha: 0.9,
+          wobble: Math.random() * Math.PI * 2,
+          temp: true
+        });
+      }
+      if (snowflakes.length > 150) {
+        snowflakes.splice(0, snowflakes.length - 150);
+      }
+      spawnSparkleBurst(x, y, 8, ["#ffffff", "#d6f5ff", "#f3d27a"]);
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle twinkling stars
+      for (const s of stars) {
+        s.phase += s.speed;
+        const a = 0.25 + (Math.sin(s.phase) + 1) * 0.35;
+        ctx.fillStyle = `rgba(255, 244, 200, ${a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Falling snowflakes
+      for (let i = snowflakes.length - 1; i >= 0; i--) {
+        const f = snowflakes[i];
+        f.wobble += 0.015;
+        f.x += f.vx + Math.sin(f.wobble) * 0.3;
+        f.y += f.vy;
+
+        ctx.fillStyle = `rgba(255, 252, 244, ${f.alpha})`;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (f.y > height + 10) {
+          if (f.temp) {
+            snowflakes.splice(i, 1);
+          } else {
+            f.y = -8;
+            f.x = Math.random() * width;
+          }
+        }
+        if (f.x > width + 10) f.x = -8;
+        if (f.x < -10) f.x = width + 8;
+      }
+
+      // Golden sparkles
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const sp = sparkles[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.06; // soft gravity
+        sp.life -= sp.decay;
+
+        if (sp.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = sp.life;
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * sp.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+
+    // Tap background to spawn snow flurry
+    document.body.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, input, textarea, form, .ornament, .greeting-card, .envelope-body")) return;
+      spawnSnowFlurry(e.clientX, e.clientY);
+    });
+
+    /**********************************************************************
+     * 3. WEB AUDIO HOLIDAY MUSIC BOX ("We Wish You a Merry Christmas")
+     **********************************************************************/
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playChime(freq, duration = 0.55, volume = 0.08) {
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
+    }
+
+    // Melody: [frequencyHz, beatDurationMs]
+    const melody = [
+      [392.00, 340], // G
+      [523.25, 340], // C
+      [523.25, 170], [587.33, 170], [523.25, 170], [493.88, 170],
+      [440.00, 340], [440.00, 340], [440.00, 340],
+      [587.33, 340],
+      [587.33, 170], [659.25, 170], [587.33, 170], [523.25, 170],
+      [493.88, 340], [392.00, 340], [392.00, 340],
+      [659.25, 340],
+      [659.25, 170], [698.46, 170], [659.25, 170], [587.33, 170],
+      [523.25, 340], [440.00, 340],
+      [392.00, 170], [392.00, 170],
+      [440.00, 340], [587.33, 340], [493.88, 340],
+      [523.25, 680], [0, 380]
+    ];
+
+    let noteIndex = 0;
+    function scheduleNextNote() {
+      if (!isPlaying) return;
+      const [freq, dur] = melody[noteIndex];
+      if (freq > 0) playChime(freq, dur / 1000 * 1.45, 0.065);
+      noteIndex = (noteIndex + 1) % melody.length;
+      melodyTimer = setTimeout(scheduleNextNote, dur);
+    }
+
+    function toggleMusic() {
+      isPlaying = !isPlaying;
+      const iconOff = document.getElementById("musicIconOff");
+      const iconOn = document.getElementById("musicIconOn");
+      const label = document.getElementById("musicLabel");
+
+      if (isPlaying) {
+        ensureAudioCtx();
+        noteIndex = 0;
+        iconOff.classList.add("hidden");
+        iconOn.classList.remove("hidden");
+        label.textContent = "Mute Music";
+        scheduleNextNote();
+      } else {
+        clearTimeout(melodyTimer);
+        iconOn.classList.add("hidden");
+        iconOff.classList.remove("hidden");
+        label.textContent = "Play Music";
+      }
+    }
+
+    /**********************************************************************
+     * 4. ENVELOPE, TREE, TOAST & CUSTOMIZE DRAWER INTERACTIONS
+     **********************************************************************/
+    const envelopeStage = document.getElementById("envelopeStage");
+    const openSealBtn = document.getElementById("openSealBtn");
+    const greetingCard = document.getElementById("greetingCard");
+
+    function openCard() {
+      if (envelopeStage.classList.contains("opening")) return;
+      const rect = openSealBtn.getBoundingClientRect();
+      spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 42);
+      playChime(659.25, 0.6, 0.08);
+      setTimeout(() => playChime(783.99, 0.7, 0.07), 110);
+      setTimeout(() => playChime(1046.5, 0.9, 0.06), 220);
+
+      envelopeStage.classList.add("opening");
+      setTimeout(() => {
+        envelopeStage.classList.add("hidden-stage");
+        envelopeStage.style.display = "none";
+        greetingCard.classList.remove("card-hidden");
+        greetingCard.classList.add("card-visible");
+      }, 620);
+    }
+
+    function replayCard() {
+      greetingCard.classList.remove("card-visible");
+      greetingCard.classList.add("card-hidden");
+      setTimeout(() => {
+        envelopeStage.style.display = "flex";
+        envelopeStage.classList.remove("hidden-stage", "opening");
+      }, 320);
+    }
+
+    openSealBtn.addEventListener("click", openCard);
+    document.querySelector(".envelope-body").addEventListener("click", openCard);
+    document.getElementById("replayBtn").addEventListener("click", replayCard);
+    document.getElementById("musicBtn").addEventListener("click", toggleMusic);
+
+    // Light Mode Cycle
+    document.getElementById("lightModeBtn").addEventListener("click", () => {
+      state.lightModeIndex = (state.lightModeIndex + 1) % lightModes.length;
+      const mode = lightModes[state.lightModeIndex];
+      document.getElementById("lightModeName").textContent = mode.name;
+      document.getElementById("lightModeDot").style.backgroundColor = mode.dot;
+      const lights = document.querySelectorAll("#treeLights .tree-light");
+      lights.forEach((el, idx) => {
+        el.setAttribute("fill", mode.colors[idx % mode.colors.length]);
+      });
+      playChime(880, 0.28, 0.05);
+    });
+
+    // Clickable Ornaments
+    document.querySelectorAll("#ornaments .ornament").forEach((orn) => {
+      orn.addEventListener("click", (e) => {
+        const rect = orn.getBoundingClientRect();
+        spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        const note = parseFloat(orn.getAttribute("data-note") || "523.25");
+        playChime(note, 0.45, 0.075);
+        orn.classList.remove("pop");
+        void orn.offsetWidth; // restart animation
+        orn.classList.add("pop");
+      });
+    });
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-4");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-4");
+      }, 2400);
+    }
+
+    // Copy Link (iframe-safe fallback)
+    document.getElementById("copyLinkBtn").addEventListener("click", () => {
+      const link = buildShareUrl();
+      const temp = document.createElement("textarea");
+      temp.value = link;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        showToast("Link copied! Ready to paste in WhatsApp ✨");
+      } catch (err) {
+        showToast("Could not copy automatically");
+      }
+      document.body.removeChild(temp);
+    });
+
+    // Share on WhatsApp
+    document.getElementById("whatsappBtn").addEventListener("click", () => {
+      const shareUrl = buildShareUrl();
+      const text = `Merry Christmas & Happy Holidays, ${state.to}! 🎄✨ I made a little interactive holiday card for you — tap the seal to open:\n${shareUrl}`;
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
+    // Customize Drawer
+    const drawerOverlay = document.getElementById("drawerOverlay");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerPanel = document.getElementById("drawerPanel");
+
+    function openDrawer() {
+      document.getElementById("inputTo").value = state.to === DEFAULT_TO ? "" : state.to;
+      document.getElementById("inputFrom").value = state.from === DEFAULT_FROM ? "" : state.from;
+      document.getElementById("inputMessage").value = state.msg;
+      drawerOverlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove("opacity-0");
+        drawerPanel.classList.remove("closed");
+      });
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add("opacity-0");
+      drawerPanel.classList.add("closed");
+      setTimeout(() => drawerOverlay.classList.add("hidden"), 360);
+    }
+
+    document.getElementById("customizeBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    document.getElementById("customForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.to = document.getElementById("inputTo").value.trim() || DEFAULT_TO;
+      state.from = document.getElementById("inputFrom").value.trim() || DEFAULT_FROM;
+      state.msg = document.getElementById("inputMessage").value.trim() || DEFAULT_MSG;
+      applyCardText();
+      closeDrawer();
+      showToast("Card updated! Ready to share on WhatsApp 🎄");
+    });
+
+    // Boot
+    window.addEventListener("resize", resizeCanvas);
+    window.onload = function () {
+      loadParams();
+      resizeCanvas();
+      initSnow();
+      animateCanvas();
+    };
+  </script>
+</body>
+</html>
